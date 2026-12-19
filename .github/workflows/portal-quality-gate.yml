@@ -9,6 +9,9 @@ on:
 permissions:
   contents: read
 
+env:
+  LIVE_PORTAL_URL: https://lokrajjoshi.github.io/Lokrajjoshi/
+
 jobs:
   validate-portal-links:
     runs-on: ubuntu-latest
@@ -21,14 +24,12 @@ jobs:
         run: |
           set -euo pipefail
           grep -q 'Project Multiverse' README.md
-          grep -q 'https://lokrajjoshi.github.io/multiverse-portal/' README.md
+          grep -q 'https://lokrajjoshi.github.io/Lokrajjoshi/' README.md
           grep -q 'https://github.com/Lokrajjoshi' README.md
 
       - name: Check live portal
         shell: bash
         run: |
           set -euo pipefail
-          curl --fail --location --silent --show-error --max-time 20 \
-            https://lokrajjoshi.github.io/multiverse-portal/ \
-            > /tmp/multiverse.html
+          curl --fail --location --silent --show-error --max-time 20 "$LIVE_PORTAL_URL" > /tmp/multiverse.html
           grep -qi 'multiverse\|lokraj\|signal' /tmp/multiverse.html
