@@ -42,7 +42,7 @@ Before publishing a portal change:
 
 The live portal is published through GitHub Pages:
 
-- [Open Project Multiverse](https://lokrajjoshi.github.io/multiverse-portal/)
+- [Open Project Multiverse](https://lokrajjoshi.github.io/Lokrajjoshi/)
 - [Open main profile](https://github.com/Lokrajjoshi)
 
 The repository is intentionally separate from the profile README so the interactive experience can evolve without destabilizing the profile presentation.
